@@ -364,15 +364,15 @@ wheels = [
 
 [[package]]
 name = "hdx-python-country"
-version = "4.2.2"
+version = "4.3.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "hdx-python-utilities" },
     { name = "tenacity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/92/61/ce016981306bdff1bc60c47b44023f03ab2db6d69ee265e7df74cdc9f20b/hdx_python_country-4.2.2.tar.gz", hash = "sha256:fff26ccc860fa7d4dd90dab7e37abd5a1fdb85a697903db4fd75a0fddae7cdc2", size = 561451, upload-time = "2026-09-29T22:56:33.172Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e4/81/ef579bececdfac379b13a958408a069835683651a80eb46a0ce72523f5f9/hdx_python_country-4.3.2.tar.gz", hash = "sha256:ed092d24c2ad0269e167776b1d6587e10277bb960d14df2614dde8fe3c13e575", size = 572221, upload-time = "2026-12-09T04:20:53.556Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/45/72/65efa1b449cc110aa4f8dad4fbf0251c9394400339bd0a6fe2a6570ecef6/hdx_python_country-4.2.2-py3-none-any.whl", hash = "sha256:70b00b86556d887faa501349945e569f785f22fc2dae95d6225663c310e8b641", size = 57260, upload-time = "2026-09-29T22:56:32.04Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/e4/2d9370f45dde1a3cba5b78664d3cddd09562188f9e02b2fbd8c95d4aae23/hdx_python_country-4.3.2-py3-none-any.whl", hash = "sha256:a2d32deb2c00c5424ee0c456d18ea59753866b254a207041f338a85035867f08", size = 59005, upload-time = "2026-12-09T04:20:52.442Z" },
 ]
 
 [[package]]
@@ -391,7 +391,7 @@ wheels = [
 
 [[package]]
 name = "hdx-python-utilities"
-version = "4.2.0"
+version = "4.2.8"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "frictionless" },
@@ -399,21 +399,19 @@ dependencies = [
     { name = "jsonlines" },
     { name = "loguru" },
     { name = "openpyxl" },
-    { name = "pyphonetics" },
     { name = "python-dateutil" },
     { name = "rapidfuzz" },
     { name = "ratelimit" },
     { name = "requests-file" },
     { name = "ruamel-yaml" },
     { name = "tableschema-to-template" },
-    { name = "typing-extensions" },
     { name = "xlrd" },
     { name = "xlsx2csv" },
     { name = "xlwt" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/8f/b1/75977d4aabe5b64a66c760c243b3c57f2c80adc06fdd8f0c6bc67d2eb9da/hdx_python_utilities-4.2.0.tar.gz", hash = "sha256:83287c9ae3435b7d920f8c528c0a0ea68a04974e774a8ce1970ed8cc2e9fa0ab", size = 2135761, upload-time = "2026-09-29T02:02:38.053Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e5/ff/d0a98a885d46359bad4c6e948ba7f073c8fc68fed455ffb0c6b4bc61717c/hdx_python_utilities-4.2.8.tar.gz", hash = "sha256:308629f638c0f64e74421cf16f4999e73740962b62ac5c3ed933808abd091baf", size = 2159998, upload-time = "2026-11-29T23:35:29.154Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c6/dd/16479fc69ee6271d1b44d93aecb7d4115e3629cd62ff6e0344f6d4360cc6/hdx_python_utilities-4.2.0-py3-none-any.whl", hash = "sha256:601a32fe00f405c1d4c62b7782e2372b1e86c4ed4cda645f374048a74bd5336b", size = 67404, upload-time = "2026-09-29T02:02:36.678Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/be/464edca20e8213c71e2a38c5ebee995619f5a9b08d557a431acfcbdc250f/hdx_python_utilities-4.2.8-py3-none-any.whl", hash = "sha256:b72ea07c5af613468d1972060ce4133b035d8e4dc7773dc3f54842cf8ca1fe8c", size = 68044, upload-time = "2026-11-29T23:35:27.426Z" },
 ]
 
 [[package]]
@@ -438,9 +436,9 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "hdx-python-api", specifier = ">=6.6.7" },
-    { name = "hdx-python-country", specifier = ">=4.2.2" },
+    { name = "hdx-python-country", specifier = ">=4.3.2" },
     { name = "hdx-python-pipelineutils", specifier = ">=0.0.7" },
-    { name = "hdx-python-utilities", specifier = ">=4.2.0" },
+    { name = "hdx-python-utilities", specifier = ">=4.2.8" },
 ]
 
 [package.metadata.requires-dev]
@@ -856,18 +854,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/b0/77/a5b8c569bf593b0140bde72ea885a803b82086995367bf2037de0159d924/pygments-2.19.2.tar.gz", hash = "sha256:636cb2477cec7f8952536970bc533bc43743542f70392ae026374600add5b887", size = 4968631, upload-time = "2025-06-21T13:39:12.283Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/c7/21/705964c7812476f378728bdf590ca4b771ec72385c533964653c68e86bdc/pygments-2.19.2-py3-none-any.whl", hash = "sha256:86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b", size = 1225217, upload-time = "2025-06-21T13:39:07.939Z" },
-]
-
-[[package]]
-name = "pyphonetics"
-version = "0.5.3"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "unidecode" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/d6/7c/7c45a9e9bf6ddb57b67e66cf4e8076a7baf3a790a3411daac1a7a2df0c5b/pyphonetics-0.5.3.tar.gz", hash = "sha256:2d3c2e359fde91a3c57914f0b5468bba7a5daf38e7927fd999992ea68990fbe4", size = 10314, upload-time = "2020-02-25T12:08:31.049Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/bd/dd/a7d0a860efd3d4335d538b4361b8e9af8311f2aba2e8c7e4c7a47d623b6e/pyphonetics-0.5.3-py2.py3-none-any.whl", hash = "sha256:e6b29671d0d624dda1cac59c0c5a8a7216d8db504bae4941bfc482e04a0621d1", size = 10729, upload-time = "2020-02-25T12:08:25.368Z" },
 ]
 
 [[package]]
@@ -1350,15 +1336,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/55/e3/70399cb7dd41c10ac53367ae42139cf4b1ca5f36bb3dc6c9d33acdb43655/typing_inspection-0.4.2.tar.gz", hash = "sha256:ba561c48a67c5958007083d386c3295464928b01faa735ab8547c5692e87f464", size = 75949, upload-time = "2025-10-01T02:14:41.687Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/dc/9b/47798a6c91d8bdb567fe2698fe81e0c6b7cb7ef4d13da4114b41d239f65d/typing_inspection-0.4.2-py3-none-any.whl", hash = "sha256:4ed1cacbdc298c220f1bd249ed5287caa16f34d44ef4e9c3d0cbad5b521545e7", size = 14611, upload-time = "2025-10-01T02:14:40.154Z" },
-]
-
-[[package]]
-name = "unidecode"
-version = "1.4.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/94/7d/a8a765761bbc0c836e397a2e48d498305a865b70a8600fd7a942e85dcf63/Unidecode-1.4.0.tar.gz", hash = "sha256:ce35985008338b676573023acc382d62c264f307c8f7963733405add37ea2b23", size = 200149, upload-time = "2025-04-24T08:45:03.798Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/8f/b7/559f59d57d18b44c6d1250d2eeaa676e028b9c527431f5d0736478a73ba1/Unidecode-1.4.0-py3-none-any.whl", hash = "sha256:c3c7606c27503ad8d501270406e345ddb480a7b5f38827eafe4fa82a137f0021", size = 235837, upload-time = "2025-04-24T08:45:01.609Z" },
 ]
 
 [[package]]
