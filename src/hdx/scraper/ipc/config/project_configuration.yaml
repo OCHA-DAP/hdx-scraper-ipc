@@ -367,6 +367,8 @@ hapi_adm_matching:
       "BGD|Moulvibazar": "BD6058"
       "BFA|Kouritenga": "BF4803"
       "BFA|Komonjdjari": "BF5802"
+      "BFA|Oubritenga": "BFA.009.003"  # Bassitenga, would match Kourittenga
+      "BFA|Sanmatenga": "BFA.004.003"  # Sandbondtenga, would match Yatenga
       "DOM|Bahoruco": "DO0601"
       "DOM|Santiago": "DOM.003.003"
       "ETH|Zone 1 (awsi rasu)": "ET0201"

@@ -14,6 +14,7 @@ from hdx.api.utilities.hdx_error_handler import HDXErrorHandler
 from hdx.data.dataset import Dataset
 from hdx.data.vocabulary import Vocabulary
 from hdx.location.country import Country
+from hdx.pipelineutils.hapi_admins import complete_admins
 from hdx.utilities.compare import assert_files_same
 from hdx.utilities.dateparse import parse_date
 from hdx.utilities.downloader import Download
@@ -442,3 +443,23 @@ class TestIPC:
                         join(fixtures_dir, "hdx_hapi_food_security_global.csv"),
                         join(folder, "hdx_hapi_food_security_global.csv"),
                     )
+
+    @pytest.mark.parametrize(
+        "adm_names,expected",
+        [
+            # Provinces that have been renamed
+            (["Centre-Nord", "Sanmatenga"], ["BFA.004", "BFA.004.003"]),
+            (["Plateau Central", "Oubritenga"], ["BFA.009", "BFA.009.003"]),
+            # Provinces with names that are close to the old ones
+            (["Nord", "Yatenga"], ["BFA.008", "BFA.008.003"]),
+            (["Centre-Est", "Kourittenga"], ["BFA.003", "BFA.003.003"]),
+        ],
+    )
+    def test_admin_matching(self, configuration, input_dir, adm_names, expected):
+        with temp_dir("test_ipc_matching") as folder, Download() as downloader:
+            retriever = Retrieve(downloader, folder, input_dir, folder, False, True)
+            hapi_output = HAPIOutput(configuration, retriever, folder, None, {})
+            hapi_output.get_pcodes()
+            adm_codes = ["", ""]
+            complete_admins(hapi_output._admins, "BFA", adm_names, adm_codes, ["", ""])
+            assert adm_codes == expected
