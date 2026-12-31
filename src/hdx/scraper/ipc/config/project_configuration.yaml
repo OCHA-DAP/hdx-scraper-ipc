@@ -29,6 +29,76 @@ hapi_resource:
   description: "Food Security data from HDX HAPI, please see [the documentation](https://hdx-hapi.readthedocs.io/en/latest/data_usage_guides/food_security_nutrition_and_poverty/#food-security) for more information"
   p_coded: True
 hapi_adm_matching:
+  # Units in the global p-codes whose boundaries differ clearly from those that the
+  # source uses: at least 25% of the old unit is now in other units or at least 25% of
+  # the current unit was in other units. P-codes are left blank for these. Units that
+  # changed less or are not known to have changed keep their p-codes
+  changed_pcodes:
+    AGO:
+      [
+        AGO.001.004, AGO.001.006, AGO.001.007, AGO.002.001, AGO.002.004, AGO.002.010,
+        AGO.002.011, AGO.002.012, AGO.002.013, AGO.002.017, AGO.003.002, AGO.003.008,
+        AGO.003.016, AGO.003.017, AGO.003.020, AGO.003.022, AGO.004.001, AGO.004.002,
+        AGO.004.003, AGO.005.001, AGO.005.006, AGO.005.008, AGO.006.002, AGO.006.004,
+        AGO.006.005, AGO.006.009, AGO.007.006, AGO.007.007, AGO.007.008, AGO.007.011,
+        AGO.007.014, AGO.008.002, AGO.008.003, AGO.008.004, AGO.008.009, AGO.009.007,
+        AGO.009.017, AGO.009.018, AGO.010.005, AGO.010.006, AGO.010.013, AGO.010.014,
+        AGO.011.006, AGO.011.011, AGO.011.018, AGO.011.019, AGO.011.022, AGO.013,
+        AGO.013.001, AGO.013.002, AGO.014.003, AGO.014.007, AGO.014.008, AGO.014.009,
+        AGO.014.013, AGO.014.014, AGO.014.019, AGO.015.007, AGO.015.010, AGO.015.012,
+        AGO.016.005, AGO.017.002, AGO.017.003, AGO.017.004, AGO.017.013, AGO.017.016,
+        AGO.017.022, AGO.018, AGO.018.007, AGO.019.008, AGO.020.002, AGO.020.006,
+        AGO.020.009, AGO.020.011, AGO.020.017, AGO.021.001, AGO.021.005, AGO.021.006,
+        AGO.021.010
+      ]
+    BDI:
+      [
+        BDI.001, BDI.001.002, BDI.001.003, BDI.001.004, BDI.001.005, BDI.001.006,
+        BDI.001.007, BDI.002, BDI.002.001, BDI.002.002, BDI.002.003, BDI.002.004,
+        BDI.002.005, BDI.002.006, BDI.002.007, BDI.002.008, BDI.002.009, BDI.002.010,
+        BDI.002.011, BDI.003, BDI.003.001, BDI.003.002, BDI.003.003, BDI.003.004,
+        BDI.003.005, BDI.003.006, BDI.003.007, BDI.004, BDI.004.001, BDI.004.002,
+        BDI.004.003, BDI.004.004, BDI.004.005, BDI.004.006, BDI.004.007, BDI.004.008,
+        BDI.005, BDI.005.001, BDI.005.002, BDI.005.003, BDI.005.004, BDI.005.005,
+        BDI.005.006, BDI.005.007, BDI.005.008, BDI.005.009
+      ]
+    ETH:
+      [
+        ETH.001, ETH.001.004, ETH.001.005, ETH.002.003, ETH.003.007, ETH.004.014,
+        ETH.008.009, ETH.014.003
+      ]
+    MLI:
+      [
+        MLI.001, MLI.001.001, MLI.001.002, MLI.002, MLI.002.001, MLI.002.004, MLI.003,
+        MLI.003.001, MLI.003.002, MLI.004.001, MLI.004.002, MLI.004.004, MLI.005,
+        MLI.005.001, MLI.005.003, MLI.006, MLI.006.001, MLI.006.002, MLI.006.003,
+        MLI.006.004, MLI.006.005, MLI.007.001, MLI.007.002, MLI.007.003, MLI.008.001,
+        MLI.008.003, MLI.008.004, MLI.010.001, MLI.011.001, MLI.011.002, MLI.012.001,
+        MLI.013.001, MLI.014.001, MLI.015.001, MLI.015.003, MLI.016.001, MLI.016.002,
+        MLI.017.001, MLI.017.002, MLI.018.001, MLI.019.001, MLI.019.003, MLI.020,
+        MLI.020.001
+      ]
+    MOZ:
+      [
+        MOZ.001.001, MOZ.001.004, MOZ.002.005, MOZ.002.007, MOZ.003.001, MOZ.003.017,
+        MOZ.003.020, MOZ.004.001, MOZ.004.007, MOZ.004.009, MOZ.005.001, MOZ.005.003,
+        MOZ.005.004, MOZ.006.001, MOZ.009.001, MOZ.009.004, MOZ.009.012, MOZ.009.014
+      ]
+    MRT:
+      [
+        MRT.001.001, MRT.004.001, MRT.005.001, MRT.006.005, MRT.010.002
+      ]
+  # Changed admin 2s of which at least 25% is now in another admin 1, so the admin 1
+  # p-code is also left blank
+  changed_pcodes_other_admin1:
+    [
+      AGO.001.007, AGO.005.001, AGO.013.001, AGO.013.002, AGO.014.019, ETH.001.004,
+      MLI.004.002, MLI.005.003, MLI.006.001
+    ]
+  # Sources use the current boundaries from these dates
+  changed_pcodes_until:
+    MRT: "2023-09-01"
+
   # The patterns ensure removal of non-admin units. These are where admin units
   # have been split to suit the org's own purposes, for example into
   # rural/urban, (1)...(5), _1..._4, or where the org reports data on a
@@ -185,6 +255,7 @@ hapi_adm_matching:
     - "DJI"
     - "HTI"
     - "MMR"
+    - "PAK"
     - "SOM"
     - "ZAF"
 
@@ -218,8 +289,9 @@ hapi_adm_matching:
   # fuzzy matches
   admin1:
     admin_name_mappings:
-      "CAF|Ouham-Fafa": "CF32"
       "CMR|Far-North": "CM004"
+      "CMR|South": "CM009"
+      "CMR|South-West": "CM010"
       "CMR|West": "CM008"
 #      "DJI|Djibouti Ville": "DJ04"
       "GHA|North east": "GH09"
@@ -232,12 +304,16 @@ hapi_adm_matching:
       "HND|Fco. Morazán": "HN08"
       "HTI|Nord-Ouest": "HT09"
       "HTI|Sud": "HT07"
-      "KEN|Embu (Mbeere)": "KE014"
       "KEN|Lamu county": "KE005"
 #      "MDG|Fitovivany": "MG23"
-      "MOZ|Maputo Provincia": "MZ05"
-      "MOZ|Provincia de Maputo": "MZ05"
+      "MOZ|Maputo Cidade": "MOZ.011"
+      "MOZ|Maputo City": "MOZ.011"
+      "MOZ|Maputo Provincia": "MOZ.010"
+      "MOZ|Provincia de Maputo": "MOZ.010"
+      "MRT|Hodh El Chargi": "MRT.001"
+      "MRT|Hodh el chargi": "MRT.001"
       "NAM|Khomas Region": "NA06"
+      "SLE|Western": "SL04"
       "SLE|Western Area": "SL04"
       "SOM|Juba dhexe": "SO27"
       "SOM|Juba hoose": "SO28"
@@ -260,6 +336,7 @@ hapi_adm_matching:
       - "CAF|kagas"
       - "CAF|yadé"
       - "HND|occidente"
+      - "KEN|embu (mbeere)"  # part of Embu
       - "KEN|kibra"
       - "KEN|mukuru"
       - "KEN|mathare"
@@ -274,11 +351,13 @@ hapi_adm_matching:
       - "KEN|obunga"
       - "MRT|nouakchott"
       - "PAK|khyber"
+      - "SDN|abyei pca"  # not in new p-codes, would match West Kordofan
       - "YEM|yemen"
 
   admin2:
     admin_name_mappings:
       "AGO|Cahama": "AO08062"
+      "AGO|Chiange": "AGO.011.014"  # Gambos, would match Chiluage
       "AGO|Município dos Gambos (ex-chiange)": "AO09073"
       "AGO|Mocamedes": "AO16139"
       "BGD|Barishal": "BD1006"
@@ -289,13 +368,16 @@ hapi_adm_matching:
       "BFA|Kouritenga": "BF4803"
       "BFA|Komonjdjari": "BF5802"
       "DOM|Bahoruco": "DO0601"
-      "DOM|Santiago": "DO0203"
+      "DOM|Santiago": "DOM.003.003"
       "ETH|Zone 1 (awsi rasu)": "ET0201"
       "ETH|Zone 2 (kilbet rasu)": "ET0202"
       "ETH|Zone 3 (gabi rasu)": "ET0203"
       "ETH|Zone 4 (fantana rasu)": "ET0204"
       "ETH|Zone 5 (hari rasu)": "ET0205"
       "ET07|Dawuro": "ET1104"  # SNNP before South West Ethiopia split
+      "GHA|Bibiani-anhwiaso-bekwai municipal": "GH1604"
+      "GHA|Cape coast metropolitan": "GH0511"
+      "GHA|Mfantseman municipal": "GH0518"
       "LBN|Bent jbell": "LB41"
       "LBN|Jbell": "LB34"
       "LBN|Zahie": "LB25"
@@ -304,52 +386,72 @@ hapi_adm_matching:
 #      "MDG|Toliara 2": "MG51520"
 #      "MDG|Tsiombe": "MG52514"
 #      "MDG|Amboasary-sud": "MG53519"
-      "MLI|Baroueli": "ML0403"
-      "MOZ|Xai-xai city": "MZ0901"
-      "MOZ|Mandlakazi": "MZ0909"
-      "MOZ|Inhambane city": "MZ0801"
-      "MOZ|Maxixe city": "MZ0810"
-      "MOZ|Cidade de Maxixe": "MZ0810"
-      "MOZ|Chimoio city": "MZ0601"
-      "MOZ|Matola city": "MZ1001"
-      "MOZ|Cidade de Matola": "MZ1001"
-      "MOZ|Nacala Porto": "MZ0317"
-      "MOZ|Nacala-porto": "MZ0317"
-      "MOZ|Nampula city": "MZ0301"
-      "MOZ|Lichinga city": "MZ0101"
-      "MOZ|Cidade de Beira": "MZ0701"
-      "MOZ|Tete city": "MZ0501"
-      "MOZ|Chuita": "MZ0506"
-      "MOZ|Zumbo": "MZ0513"
-      "MOZ|Quelimane": "MZ0401"
-      "MOZ|Molocue": "MZ0402"
-      "MRT|Bassikounou": "MR012"
-      "MRT|Djigueni": "MR013"
-      "MRT|N'beiket lehouach": "MR017"
-      "MRT|Timbedgha": "MR016"
-      "MRT|Aioun el atrous": "MR021"
-      "MRT|Koubenni": "MR022"
-      "MRT|Twil": "MR025"
-      "MRT|Guerrou": "MR033"
-      "MRT|Kankossa": "MR034"
-      "MRT|Lexeiba": "MR045"
-      "MRT|Monguel": "MR044"
-      "MRT|Male": "MR056"
-      "MRT|Magta lahjar": "MR054"
-      "MRT|Maghta lahjar": "MR054"
-      "MRT|Boutilimitt": "MR061"
-      "MRT|Keur macene": "MR062"
-      "MRT|Keur-macene": "MR062"
-      "MRT|Chinguity": "MR073"
-      "MRT|Tichitt": "MR092"
-      "MRT|Tijigja": "MR093"
-      "MRT|Ould yenge": "MR101"
-      "MRT|Selibabi": "MR102"
-      "MRT|Bir moghrein": "MR111"
-      "MRT|Bir mogrein": "MR111"
-      "MRT|F'derick": "MR112"
-      "MRT|F'derik": "MR112"
-      "MRT|Zoueratt": "MR113"
+      "MLI|Baroueli": "MLI.004.003"
+      # Now in regions that were split from the source's region
+      "MLI.001|Diema": "MLI.011.002"
+      "MLI.001|Diéma": "MLI.011.002"
+      "MLI.001|Kita": "MLI.012.001"
+      "MLI.001|Nioro": "MLI.011.001"
+      "MLI.002|Dioila": "MLI.013.001"
+      "MLI.002|Nara": "MLI.014.001"
+      "MLI.003|Bougouni": "MLI.015.001"
+      "MLI.003|Kolondieba": "MLI.015.003"
+      "MLI.003|Koutiala": "MLI.016.001"
+      "MLI.003|Yanfolila": "MLI.015.002"
+      "MLI.003|Yorosso": "MLI.016.002"
+      "MLI.004|San": "MLI.017.001"
+      "MLI.004|Tominian": "MLI.017.002"
+      "MLI.005|Bandiagara": "MLI.019.001"
+      "MLI.005|Bankass": "MLI.019.003"
+      "MLI.005|Douentza": "MLI.018.001"
+      "MLI.005|Koro": "MLI.019.002"
+      "MLI.007|Menaka": "MLI.010.001"
+      "MLI.007|Ménaka": "MLI.010.001"
+      "MOZ|Xai-xai city": "MOZ.009.001"
+      "MOZ|Mandlakazi": "MOZ.009.009"
+      "MOZ|Inhambane city": "MOZ.008.001"
+      "MOZ|Maxixe city": "MOZ.008.010"
+      "MOZ|Cidade de Maxixe": "MOZ.008.010"
+      "MOZ|Chimoio city": "MOZ.006.001"
+      "MOZ|Matola city": "MOZ.010.001"
+      "MOZ|Cidade de Matola": "MOZ.010.001"
+      "MOZ|Nacala Porto": "MOZ.003.017"
+      "MOZ|Nacala-porto": "MOZ.003.017"
+      "MOZ|Nampula city": "MOZ.003.001"
+      "MOZ|Lichinga city": "MOZ.001.001"
+      "MOZ|Cidade de Beira": "MOZ.007.001"
+      "MOZ|Tete city": "MOZ.005.001"
+      "MOZ|Chuita": "MOZ.005.006"
+      "MOZ|Zumbo": "MOZ.005.013"
+      "MOZ|Quelimane": "MOZ.004.001"
+      "MOZ|Molocue": "MOZ.004.002"
+      "MRT|Bassikounou": "MRT.001.002"
+      "MRT|Djigueni": "MRT.001.003"
+      "MRT|N'beiket lehouach": "MRT.001.007"
+      "MRT|Timbedgha": "MRT.001.006"
+      "MRT|Aioun el atrous": "MRT.002.001"
+      "MRT|Koubenni": "MRT.002.002"
+      "MRT|Twil": "MRT.002.005"
+      "MRT|Guerrou": "MRT.003.003"
+      "MRT|Kankossa": "MRT.003.004"
+      "MRT|Lexeiba": "MRT.004.005"
+      "MRT|Monguel": "MRT.004.004"
+      "MRT|Male": "MRT.005.006"
+      "MRT|Magta lahjar": "MRT.005.004"
+      "MRT|Maghta lahjar": "MRT.005.004"
+      "MRT|Boutilimitt": "MRT.006.001"
+      "MRT|Keur macene": "MRT.006.002"
+      "MRT|Keur-macene": "MRT.006.002"
+      "MRT|Chinguity": "MRT.007.003"
+      "MRT|Tichitt": "MRT.009.002"
+      "MRT|Tijigja": "MRT.009.003"
+      "MRT|Ould yenge": "MRT.010.001"
+      "MRT|Selibabi": "MRT.010.002"
+      "MRT|Bir moghrein": "MRT.011.001"
+      "MRT|Bir mogrein": "MRT.011.001"
+      "MRT|F'derick": "MRT.011.002"
+      "MRT|F'derik": "MRT.011.002"
+      "MRT|Zoueratt": "MRT.011.003"
       "MWI|Nkhata bay": "MW103"
       "MWI|Chikhwawa": "MW310"
       "NGA|Munya": "NG027018"
@@ -371,7 +473,6 @@ hapi_adm_matching:
       "TCD|Barh signaka": "TCD0403"
       "TCD|Fittri": "TCD0103"
       "TCD|Am-djarass": "TCD2001"
-      "TGO|Kpendial- Ouest": "TG0513"
       "TGO|Tandjouare": "TG0515"
 #      "TZA|Bahi DC": "TZ0106"
 #      "TZA|Musoma DC": "TZ2005"
@@ -507,6 +608,14 @@ hapi_adm_matching:
       "SSD| county": ""
 
     admin_fuzzy_dont:
+      # Areas covering two districts
+      - "MOZ|ancuabe e chiure"
+      - "MOZ|balama e namuno"
+      - "MOZ|montepuez e mueda"
+      - "MRT|akjoujt - benichab"
+      # Regions
+      - "MRT|adrar"
+      - "MRT|dakhlet nouadhibou"
       - "dawuro"  # wrong adm1 leads to incorrect mapping
       - "jariiban 2"
       - "kisenso"
@@ -528,3 +637,11 @@ hapi_adm_matching:
       - "GHA|bono"
       - "GHA|bono east"
       - "GHA|central"
+      - "GHA|awutu senya"  # split into East and West
+      - "GHA|sekyere kumawu"  # boundary change
+      - "GHA|sekyere south"  # boundary change
+      - "GHA|tamale metropolitan"  # split into sub metros
+      - "TZA|kaskazini pemba"  # an admin 1, would match Kaskazini A in Unguja
+      - "TZA|kusini pemba"  # an admin 1, would match Kusini in Unguja
+      - "TZA|mtama"  # not in p-codes, would match Mtwara
+      - "SDN|abyei pca area"  # not in new p-codes, would match Abyei in West Kordofan
