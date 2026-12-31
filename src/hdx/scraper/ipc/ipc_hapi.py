@@ -20,6 +20,8 @@ from hdx.utilities.dateparse import (
 )
 from hdx.utilities.dictandlist import dict_of_lists_add
 
+from hdx.scraper.ipc.changed_pcodes import blank_changed_pcodes
+
 logger = logging.getLogger(__name__)
 
 
@@ -215,6 +217,14 @@ class HAPIOutput:
 
                 # loop through projections
                 date_of_analysis = parse_date_range(row["Date of analysis"])[0]
+                blank_changed_pcodes(
+                    adm_matching_config,
+                    countryiso3,
+                    row_admin_level,
+                    adm_codes,
+                    adm_names,
+                    date_of_analysis,
+                )
                 for projection in ["Current", "First projection", "Second projection"]:
                     population_analyzed = row[
                         f"Population analyzed {projection.lower()}"
